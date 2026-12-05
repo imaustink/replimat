@@ -1,0 +1,29 @@
+{
+ "download": "led-strip-channel.zip",
+ "files": [
+  [
+   "channel.stl",
+   {
+    "triangles": 5732,
+    "volume": 2744.5,
+    "size": [
+     13.2,
+     100,
+     7.2
+    ]
+   }
+  ],
+  [
+   "diffuser.stl",
+   {
+    "triangles": 12,
+    "volume": 1062,
+    "size": [
+     11.8,
+     100,
+     0.9
+    ]
+   }
+  ]
+ ]
+}

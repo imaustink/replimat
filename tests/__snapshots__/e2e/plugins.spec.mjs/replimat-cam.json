@@ -1,0 +1,17 @@
+{
+ "download": "cam.stl",
+ "files": [
+  [
+   "cam.stl",
+   {
+    "triangles": 5560,
+    "volume": 8869.7,
+    "size": [
+     36,
+     36,
+     13.99
+    ]
+   }
+  ]
+ ]
+}

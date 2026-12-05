@@ -1,0 +1,20 @@
+{
+ "gear_20T_m1.5.stl": {
+  "triangles": 7600,
+  "volume": 4448.2,
+  "size": [
+   33,
+   33,
+   11
+  ]
+ },
+ "gear_40T_m1.5.stl": {
+  "triangles": 11840,
+  "volume": 17085.9,
+  "size": [
+   63,
+   63,
+   11
+  ]
+ }
+}

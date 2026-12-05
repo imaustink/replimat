@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replimat</title>
+<meta name="description" content="Parametric 3D-printable parts in your browser: threaded fasteners, gears, project boxes and plugins, exported as STL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28.1 9v14L16 30 3.9 23V9z' fill='%23e8821e'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%230e1013'/%3E%3C/svg%3E">
+<!-- Source template: build.mjs inlines every local stylesheet and script below into dist/index.html. -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="lib" id="lib" hidden>
+  <div class="lib-h">
+    <button type="button" class="ibtn" id="libClose" title="Back to editor (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Library</h2>
+    <label class="lib-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="libQ" type="search" placeholder="Search names, sizes, parts…" autocomplete="off"></label>
+    <span class="sp"></span>
+    <button type="button" class="savebtn" id="libNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New</button>
+    <button type="button" class="savebtn" id="libImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 14v5.5h14V14"/></svg>Import</button>
+    <button type="button" class="savebtn" id="libExportAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 14v5.5h14V14"/></svg>Export all</button>
+  </div>
+  <div class="lib-bar">
+    <div id="libKinds" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <select id="libSort" aria-label="Sort"><option value="recent">Recently saved</option><option value="name">Name</option><option value="created">Date created</option></select>
+    <span class="sp" style="flex:1"></span>
+    <div class="lib-store" id="libStore"></div>
+  </div>
+  <div class="lib-grid" id="libGrid"></div>
+  <input type="file" id="libFile" accept=".json,application/json" multiple hidden>
+</div>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><h1>Replimat</h1><span class="tag">STL · mm</span><span class="sp"></span>
+      <button type="button" class="ibtn" id="libBtn" title="Library (⌘O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+    </div>
+    <div class="filebar">
+      <input id="modelName" type="text" spellcheck="false" aria-label="Model name">
+      <span class="dirty" id="dirtyDot" title="Unsaved changes" hidden></span>
+      <button type="button" class="savebtn" id="saveBtn" title="Save to library (⌘S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11l3.5 3.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5Z"/><path d="M7.5 3.5v5h8v-5M7.5 20.5v-6h9v6"/></svg>Save</button>
+    </div>
+    <div class="apptabs"><icon-picker id="app"></icon-picker></div>
+    <div class="scroll">
+      <div id="pane-fast">
+      <div class="group">
+        <p class="group-h">Start with</p>
+        <icon-picker id="base"></icon-picker>
+      </div>
+
+      <div class="group">
+        <p class="group-h">Thread</p>
+        <div class="field"><label>Standard size</label><select class="inp" id="size"></select></div>
+        <div class="row2">
+          <div class="field"><label>Diameter<span class="u">mm</span></label><input class="inp" id="dia" type="number" step="0.1" min="1"></div>
+          <div class="field"><label>Pitch<span class="u">mm</span></label><input class="inp" id="pitch" type="number" step="0.05" min="0.2"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Depth<span class="lslot" id="depthSlot"></span><span class="u">mm</span></label><input class="inp" id="depth" type="number" step="0.05" min="0.05"></div>
+          <div class="field"><label title="Slope of each thread flank. ISO is 30° (60° included); 45° prints without supports">Flank angle<span class="lslot" id="angleSlot"></span><span class="u">°</span></label><input class="inp" id="angle" type="number" step="5" min="10" max="60"></div>
+        </div>
+        <div class="field" id="f-clr"><label>Nut clearance<span class="u">mm</span></label><input class="inp" id="clr" type="number" step="0.025" value="0.2"></div>
+        <div class="field"><label>Direction</label><icon-picker id="hand"></icon-picker></div>
+      </div>
+
+      <div class="group">
+        <p class="group-h">Parts</p>
+        <div class="cards-slot"><div class="cards" id="cards"></div></div>
+        <div class="addrow">
+          <button type="button" class="addbtn" data-add="nut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nut</button>
+          <button type="button" class="addbtn" data-add="washer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Washer</button>
+        </div>
+      </div>
+      </div>
+
+      <div id="pane-gear" hidden>
+        <div class="group">
+          <p class="group-h">Teeth</p>
+          <div class="field"><label>Tooth form</label><icon-picker id="gType"></icon-picker></div>
+          <div class="row2">
+            <div class="field"><label title="Tooth size: pitch diameter ÷ teeth. Gears only mesh with the same module">Module<span class="u">mm</span></label><input class="inp" id="gMod" data-gk="mod" type="number" step="0.1" min="0.3"></div>
+            <div class="field"><label title="20° is standard; 25° gives stronger, stubbier teeth">Pressure angle<span class="u">°</span></label><input class="inp" id="gPA" data-gk="pa" type="number" step="1" min="14" max="30"></div>
+          </div>
+          <div class="row2">
+            <div class="field" id="f-gHelix"><label title="Tooth slant. Meshing helical gears get opposite hands automatically">Helix angle<span class="u">°</span></label><input class="inp" id="gHelix" data-gk="helix" type="number" step="1" min="5" max="45"></div>
+            <div class="field"><label title="Each tooth is thinned by this much at the pitch circle so printed gears don't bind">Backlash<span class="u">mm</span></label><input class="inp" id="gBl" data-gk="bl" type="number" step="0.05" min="0"></div>
+          </div>
+        </div>
+        <div class="group">
+          <p class="group-h">Gears</p>
+          <div class="cards-slot"></div>
+          <div class="addrow one">
+            <button type="button" class="addbtn" data-add="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Gear</button>
+          </div>
+          <div class="note" id="gearNote"></div>
+        </div>
+      </div>
+
+      <div id="pane-box" hidden>
+        <div class="group">
+          <p class="group-h">Parts</p>
+          <div class="cards-slot"></div>
+          <div class="addrow">
+            <button type="button" class="addbtn" data-add="cutout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cutout</button>
+            <button type="button" class="addbtn" data-add="standoff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Standoffs</button>
+            <button type="button" class="addbtn" data-add="screw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Screw</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pane-plug" hidden>
+        <div class="livebar" id="plugLiveBar" hidden><span class="ldot"></span><span id="plugLiveTxt"></span>
+          <button type="button" class="linkbtn" id="plugLiveResume" hidden>Resume</button><button type="button" class="linkbtn" id="plugLiveStop">Stop</button></div>
+        <div id="plugFitGroup" class="group">
+          <p class="group-h">Printer fit</p>
+          <div class="field"><label><span class="flabel-ic" id="prefFitIc"></span>Clearance<span class="u">mm</span></label>
+            <input class="inp" id="prefFit" type="number" step="0.05" min="0" max="1.5"></div>
+          <p class="note">The gap your printer needs between parts that slide together. Print the <b>Fit test</b>, find the tightest pair that still slides, and enter its gap. Nuts, box lids and plugin parts start from it.</p>
+        </div>
+        <div id="plugGallery">
+          <div class="group">
+            <p class="group-h">Parts</p>
+            <input class="inp plugq" id="plugQ" type="search" placeholder="Search parts — hinge, pulley, bracket…" autocomplete="off">
+            <div class="plist" id="plugList"></div>
+            <div class="addrow">
+              <button type="button" class="addbtn" id="plugInstall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Install…</button>
+              <button type="button" class="addbtn" id="plugTemplate" title="Download a starter plugin with the full API reference"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 14v5.5h14V14"/></svg>Template</button>
+              <button type="button" class="addbtn" id="plugLive" title="Link a plugin file you’re editing — every save reloads it here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5l5-5M8 11l-2 2a3.5 3.5 0 0 0 5 5l2-2M16 13l2-2a3.5 3.5 0 0 0-5-5l-2 2"/></svg>Live edit…</button>
+              <button type="button" class="addbtn" id="plugTypes" title="Download replimat.d.ts — autocomplete for plugin code in VS Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Types</button>
+            </div>
+            <p class="note">Every part here is a plugin, and you can write your own. Each runs in a sandbox with no network and no access to your files or saved models. Drop a plugin <code>.js</code> file anywhere to install it.</p>
+          </div>
+        </div>
+        <div id="plugEditor" hidden>
+          <div class="group">
+            <button type="button" class="linkbtn plugback" id="plugBack">‹ All plugins</button>
+            <div class="cards-slot"></div>
+            <p class="note" id="plugNote"></p>
+          </div>
+        </div>
+        <input type="file" id="plugFile" accept=".js,.mjs,text/javascript" multiple hidden>
+      </div>
+
+    </div>
+
+    <div class="dock" id="dock"></div>
+  </aside>
+
+  <main class="view">
+    <canvas id="gl"></canvas>
+    <div class="bp" id="bp" hidden></div>
+    <div class="viewtab" id="viewtab">
+      <button data-v="3d" class="on" type="button">3D</button>
+      <button data-v="bp" type="button">Blueprint</button>
+    </div>
+    <div class="viewtab axistab" id="axistab" hidden>
+      <button data-a="front" class="on" type="button">Front</button>
+      <button data-a="top" type="button">Top</button>
+      <button data-a="right" type="button">Right</button>
+    </div>
+    <div class="arrange" id="arrange" title="Arrangement" hidden>
+      <icon-picker id="pairMode"></icon-picker>
+    </div>
+    <div class="hud">
+      <div class="chip">Size <b id="hudSize">—</b></div>
+      <div class="chip">Bounds <b id="hudDim">—</b></div>
+      <div class="chip">Triangles <b id="hudTri">—</b></div>
+    </div>
+    <label class="quality" id="quality" title="3D preview detail. Auto picks what this device can draw at 60 fps and steps down if it slows. Downloads are always full resolution.">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg>
+      <select id="res">
+        <option value="auto">Auto</option>
+        <option value="max">Max</option>
+        <option value="ultra">Ultra</option>
+        <option value="high">High</option>
+        <option value="std">Standard</option>
+        <option value="draft">Draft</option>
+      </select>
+    </label>
+    <label class="quality" id="bpscale" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>
+      <span id="bpScaleTxt" class="bpscale-txt"></span>
+      <select id="bpScaleSel">
+        <option value="actual">Actual size</option>
+        <option value="fit">Fit</option>
+      </select>
+    </label>
+    <div class="hint">drag · orbit &nbsp;|&nbsp; 2-finger drag · pan &nbsp;|&nbsp; scroll · zoom</div>
+    <button class="theme" id="themeBtn" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </main>
+</div>
+
+<script id="three-src" src="../vendor/three.min.js"></script>
+<script src="../vendor/OrbitControls.js"></script>
+<script type="text/plain" id="font-data" src="../vendor/russo-one.json"></script>
+<!-- font-data: glyph outlines flattened from Russo One by Jovanny Lemonad, SIL Open Font License 1.1 (modified: outlines only) -->
+<!-- inert (text/plain): runs only inside plugin sandbox workers -->
+<script type="text/plain" id="mf-js" src="../vendor/manifold.js"></script>
+<script type="text/plain" id="mf-wasm" src="../vendor/manifold.wasm" data-encoding="base64"></script>
+<script id="geo-core" src="geo-core.js"></script>
+<script src="app/"></script>
+</body>
+</html>

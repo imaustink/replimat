@@ -1,0 +1,17 @@
+{
+ "download": "bracket.stl",
+ "files": [
+  [
+   "bracket.stl",
+   {
+    "triangles": 11566,
+    "volume": 7015.9,
+    "size": [
+     40,
+     40,
+     20
+    ]
+   }
+  ]
+ ]
+}

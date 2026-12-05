@@ -1,0 +1,17 @@
+{
+ "download": "foot_x4.stl",
+ "files": [
+  [
+   "foot_x4.stl",
+   {
+    "triangles": 20880,
+    "volume": 753.2,
+    "size": [
+     16,
+     16,
+     5.53
+    ]
+   }
+  ]
+ ]
+}

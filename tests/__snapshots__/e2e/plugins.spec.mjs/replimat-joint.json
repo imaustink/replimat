@@ -1,0 +1,29 @@
+{
+ "download": "dovetail-joint.zip",
+ "files": [
+  [
+   "tail.stl",
+   {
+    "triangles": 30,
+    "volume": 4098.3,
+    "size": [
+     28,
+     30,
+     6
+    ]
+   }
+  ],
+  [
+   "socket.stl",
+   {
+    "triangles": 444,
+    "volume": 3066.8,
+    "size": [
+     20,
+     30,
+     6
+    ]
+   }
+  ]
+ ]
+}
