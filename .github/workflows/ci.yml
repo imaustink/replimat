@@ -115,6 +115,10 @@ jobs:
         with:
           node-version: 22
       - run: node build.mjs
+      # The custom domain has to be in the uploaded site: with Pages deployed from Actions, the site
+      # is only what this job uploads, and a deploy without CNAME resets the domain to github.io.
+      # (Users' saved models are kept per domain, so losing it would also empty their libraries.)
+      - run: cp CNAME dist/CNAME
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

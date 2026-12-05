@@ -84,9 +84,10 @@ browser are cached, and a merged HTML report is uploaded as the `playwright-repo
 When a push to `main` passes, the workflow builds `dist/` and publishes it to GitHub Pages at
 https://replimat.kurpuis.com.
 
-The repo's settings, Pages and its custom domain included, are managed with Terraform in
-[imaustink/homelab](https://github.com/imaustink/homelab/blob/main/terraform/github/repos/replimat.yaml),
-and so is the domain's DNS record. Change them there, not in the GitHub settings page.
+The domain is the `CNAME` file, which the deploy copies into the site. The repo's settings,
+Pages included, and the domain's DNS record are managed with Terraform in
+[imaustink/homelab](https://github.com/imaustink/homelab/blob/main/terraform/github/repos/replimat.yaml).
+Change them there, not in the GitHub settings page.
 
 User data (saved models, installed plugins, the work in progress) lives in the browser's
 IndexedDB and localStorage for the page's origin. Moving the site to a different domain starts
