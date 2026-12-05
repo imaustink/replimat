@@ -1,0 +1,74 @@
+{
+ "washer": {
+  "triangles": 960,
+  "volume": 129.4,
+  "size": [
+   12,
+   12,
+   1.6
+  ]
+ },
+ "nut": {
+  "triangles": 28320,
+  "volume": 306.3,
+  "size": [
+   10,
+   11.55,
+   5.2
+  ]
+ },
+ "rod": {
+  "triangles": 105840,
+  "volume": 458.9,
+  "size": [
+   6,
+   6,
+   20
+  ]
+ },
+ "bolt": {
+  "triangles": 106320,
+  "volume": 805.3,
+  "size": [
+   10,
+   11.55,
+   23.99
+  ]
+ },
+ "capScrew": {
+  "triangles": 107040,
+  "volume": 852.2,
+  "size": [
+   10,
+   10,
+   26
+  ]
+ },
+ "spurGear": {
+  "triangles": 1680,
+  "volume": 3977.2,
+  "size": [
+   33,
+   33,
+   6
+  ]
+ },
+ "helicalGear": {
+  "triangles": 5040,
+  "volume": 3974.7,
+  "size": [
+   33,
+   33,
+   6
+  ]
+ },
+ "herringboneGear": {
+  "triangles": 9422,
+  "volume": 4432.2,
+  "size": [
+   33,
+   33,
+   11
+  ]
+ }
+}

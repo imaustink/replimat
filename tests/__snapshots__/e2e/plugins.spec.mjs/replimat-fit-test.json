@@ -1,0 +1,29 @@
+{
+ "download": "fit-test.zip",
+ "files": [
+  [
+   "fit_plate.stl",
+   {
+    "triangles": 13942,
+    "volume": 9890,
+    "size": [
+     122.4,
+     24,
+     4
+    ]
+   }
+  ],
+  [
+   "fit_peg.stl",
+   {
+    "triangles": 2880,
+    "volume": 810.5,
+    "size": [
+     14,
+     14,
+     12
+    ]
+   }
+  ]
+ ]
+}

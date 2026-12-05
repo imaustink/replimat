@@ -1,0 +1,17 @@
+{
+ "download": "plate.stl",
+ "files": [
+  [
+   "plate.stl",
+   {
+    "triangles": 1816,
+    "volume": 2965.8,
+    "size": [
+     73.29,
+     18,
+     2.99
+    ]
+   }
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "download": "board_mount.stl",
+ "files": [
+  [
+   "board_mount.stl",
+   {
+    "triangles": 17692,
+    "volume": 12905.6,
+    "size": [
+     95,
+     66,
+     6.99
+    ]
+   }
+  ]
+ ]
+}

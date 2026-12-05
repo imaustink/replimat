@@ -1,0 +1,17 @@
+{
+ "download": "panel.stl",
+ "files": [
+  [
+   "panel.stl",
+   {
+    "triangles": 1428,
+    "volume": 4448.9,
+    "size": [
+     80,
+     40,
+     1.6
+    ]
+   }
+  ]
+ ]
+}

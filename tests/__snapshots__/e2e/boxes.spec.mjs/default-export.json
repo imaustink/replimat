@@ -1,0 +1,29 @@
+{
+ "box_60x40x25.stl": {
+  "triangles": 247132,
+  "volume": 18724.4,
+  "size": [
+   64,
+   44,
+   27
+  ]
+ },
+ "lid_screws_60x40x25.stl": {
+  "triangles": 1548,
+  "volume": 5544,
+  "size": [
+   64,
+   44,
+   2
+  ]
+ },
+ "screw_M3x11_x4.stl": {
+  "triangles": 64224,
+  "volume": 124.4,
+  "size": [
+   5.5,
+   5.5,
+   14
+  ]
+ }
+}

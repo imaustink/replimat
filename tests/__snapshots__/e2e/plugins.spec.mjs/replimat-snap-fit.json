@@ -1,0 +1,29 @@
+{
+ "download": "snap-fit-clip.zip",
+ "files": [
+  [
+   "clip.stl",
+   {
+    "triangles": 40,
+    "volume": 564.3,
+    "size": [
+     18,
+     8.4,
+     8
+    ]
+   }
+  ],
+  [
+   "catch.stl",
+   {
+    "triangles": 400,
+    "volume": 530.7,
+    "size": [
+     14,
+     20.4,
+     2
+    ]
+   }
+  ]
+ ]
+}

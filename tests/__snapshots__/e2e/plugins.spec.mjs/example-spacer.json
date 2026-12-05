@@ -1,0 +1,17 @@
+{
+ "download": "spacer.stl",
+ "files": [
+  [
+   "spacer.stl",
+   {
+    "triangles": 2880,
+    "volume": 422.2,
+    "size": [
+     8,
+     8,
+     10
+    ]
+   }
+  ]
+ ]
+}
