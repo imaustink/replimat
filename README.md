@@ -81,7 +81,11 @@ Things to know when editing:
 `.github/workflows/ci.yml` runs the tests on every pull request and every push to `main`: the unit tests in one
 job, and the browser tests split across three runners. npm packages and the browser are cached,
 and a merged HTML report is uploaded as the `playwright-report` artifact. When a push to `main`
-passes, the workflow builds `dist/` and publishes it to GitHub Pages. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+passes, the workflow builds `dist/` and publishes it to GitHub Pages at https://replimat.kurpuis.com.
+
+The repo's settings, Pages and its custom domain included, are managed with Terraform in
+[imaustink/homelab](https://github.com/imaustink/homelab/blob/main/terraform/github/repos/replimat.yaml),
+and so is the domain's DNS record. Change them there, not in the GitHub settings page.
 
 User data (saved models, installed plugins, the work in progress) lives in the browser's
 IndexedDB and localStorage for the page's origin. Moving the site to a different domain starts
