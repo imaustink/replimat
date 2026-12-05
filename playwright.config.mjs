@@ -22,7 +22,7 @@ export default defineConfig({
   webServer: {
     command: 'node tests/server.mjs',
     env: { PORT: String(PORT) },
-    url: `http://localhost:${PORT}/`,
+    url: `http://localhost:${PORT}/__ready`,                // (the server starts before globalSetup builds dist/)
     reuseExistingServer: !CI,
   },
   projects: [
